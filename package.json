@@ -1,6 +1,6 @@
 {
   "name": "@arnaud-barre/oxlint-config",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "TS-React focused Oxlint configuration",
   "license": "MIT",
@@ -10,7 +10,7 @@
     "postinstall": "bun run build",
     "build": "bun build.ts",
     "test": "node plugin/tests/index.ts",
-    "lint": "oxlint --deny-warnings",
+    "lint": "oxlint",
     "format": "oxfmt",
     "check": "tsc && bun run test && bun oxfmt --check && bun run build && bun lint",
     "release": "bun run check && cd dist && npm publish"

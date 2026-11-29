@@ -19,6 +19,7 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   extends: [baseConfig],
+  options: { denyWarnings: true, reportUnusedDisableDirectives: "warn" },
   ignorePatterns: ["**/dist", "**/*.js"],
   overrides: [
     { files: ["**/*.config.*"], rules: { "import/no-default-export": "off" } },
@@ -29,7 +30,7 @@ export default defineConfig({
 ```json
 // package.json
 "scripts": {
-  "lint": "oxlint --deny-warnings"
+  "lint": "oxlint"
 }
 ```
 
@@ -37,6 +38,7 @@ export default defineConfig({
 
 Oxlint doesn't support every rule of the previous config, so some rules are implemented in a local JS plugin, without any dependency.
 
+- arrow-body-style: Same as the `as-needed` option of [arrow-body-style](https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style), but the warning only spans `=> {` instead of the whole body ([oxc-project/oxc#30524](https://github.com/oxc-project/oxc/issues/30524))
 - context-display-name: Enforce displayName for React contexts, with the same name as the variable
 - imports: Relative imports should resolve to actual files on disk and not contain useless path segments
 - isolated-functions: Functions annotated with `/** @isolated */` (ex: Puppeteer `evaluate` callbacks) can't reference variables from outer scopes. Simplified version of [unicorn/isolated-functions](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/isolated-functions.md)
@@ -109,9 +111,10 @@ Oxlint doesn't support every rule of the previous config, so some rules are impl
 // package.json
 "scripts": {
   "format": "oxfmt",
-  "format-check": "oxfmt --check"
 }
 ```
+
+Use `--check` in CI.
 
 ```ts
 // oxfmt.config.ts
@@ -123,7 +126,7 @@ export default defineConfig({
   associations: [{ files: ["*.svg"], language: "html" }],
   sortImports: {
     newlinesBetween: false,
-    partitionByNewline: true, // Add a line after side effect imports that need to run first
+    partitionByNewline: true, // Add a line after side effect imports that need to run first (https://github.com/oxc-project/oxc/issues/21689)
     customGroups: [{ groupName: "bun", elementNamePattern: ["bun:**"] }],
     groups: [
       "bun",

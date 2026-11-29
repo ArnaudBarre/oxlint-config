@@ -55,6 +55,7 @@ for (const filePath of readdirSync(`${import.meta.dirname}/../rules`)) {
     errorId,
     fixOutput,
     suggestionOutput,
+    errorLoc,
   } of cases.invalid) {
     const suggestions = suggestionOutput
       ? [{ messageId: "suggestion", output: suggestionOutput }]
@@ -67,8 +68,8 @@ for (const filePath of readdirSync(`${import.meta.dirname}/../rules`)) {
           filename: fileName ?? "mock.tsx",
           ...(options && { options }),
           errors: Array.isArray(errorId)
-            ? errorId.map((id) => ({ messageId: id, suggestions }))
-            : [{ messageId: errorId ?? "error", suggestions }],
+            ? errorId.map((id) => ({ messageId: id, suggestions, ...errorLoc }))
+            : [{ messageId: errorId ?? "error", suggestions, ...errorLoc }],
           output: fixOutput ?? null,
         },
       ],

@@ -1,5 +1,6 @@
 // Entry point for dist/plugin.js, loaded by oxlint via jsPlugins
 import type { Plugin } from "@oxlint/plugins";
+import { arrowBodyStyle } from "./plugin/rules/arrow-body-style.ts";
 import { contextDisplayName } from "./plugin/rules/context-display-name.ts";
 import { imports } from "./plugin/rules/imports.ts";
 import { isolatedFunctions } from "./plugin/rules/isolated-functions.ts";
@@ -14,6 +15,7 @@ import { spacedComment } from "./plugin/rules/spaced-comment.ts";
 const plugin: Plugin = {
   meta: { name: "@arnaud-barre" },
   rules: {
+    "arrow-body-style": arrowBodyStyle,
     "context-display-name": contextDisplayName,
     imports,
     "isolated-functions": isolatedFunctions,

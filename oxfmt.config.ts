@@ -6,7 +6,7 @@ export default defineConfig({
   experimentalOperatorPosition: "start",
   sortImports: {
     newlinesBetween: false,
-    partitionByNewline: true,
+    partitionByNewline: true, // Add a line after side effect imports that need to run first (https://github.com/oxc-project/oxc/issues/21689)
     customGroups: [{ groupName: "bun", elementNamePattern: ["bun:**"] }],
     groups: [
       "bun",

@@ -19,8 +19,8 @@ export const jsxNoLonelyTemplateString: CreateOnceRule = {
       if (node.expression.type !== "TemplateLiteral") return;
       if (node.parent.type === "JSXAttribute") return;
       const quasis = node.expression.quasis;
-      if (quasis[0].value.raw.match(/^\s/u)) return;
-      if (quasis.at(-1)!.value.raw.match(/\s$/u)) return;
+      if (/^\s/u.test(quasis[0].value.raw)) return;
+      if (/\s$/u.test(quasis.at(-1)!.value.raw)) return;
       context.report({
         messageId: "error",
         node,

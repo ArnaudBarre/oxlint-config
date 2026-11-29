@@ -10,5 +10,12 @@ export type Cases<MessageId extends string = string> = {
     errorId?: MessageId | MessageId[];
     fixOutput?: string;
     suggestionOutput?: string;
+    // 1-based like editors, applied to every error
+    errorLoc?: {
+      line: number;
+      column: number;
+      endLine: number;
+      endColumn: number;
+    };
   }[];
 };
