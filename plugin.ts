@@ -1,0 +1,31 @@
+// Entry point for dist/plugin.js, loaded by oxlint via jsPlugins
+import type { Plugin } from "@oxlint/plugins";
+import { contextDisplayName } from "./plugin/rules/context-display-name.ts";
+import { imports } from "./plugin/rules/imports.ts";
+import { isolatedFunctions } from "./plugin/rules/isolated-functions.ts";
+import { jsxDataLowercase } from "./plugin/rules/jsx-data-lowercase.ts";
+import { jsxNoLonelyTemplateString } from "./plugin/rules/jsx-no-lonely-template-string.ts";
+import { jsxNoUselessFragment } from "./plugin/rules/jsx-no-useless-fragment.ts";
+import { noUnusedPropertySignature } from "./plugin/rules/no-unused-property-signature.ts";
+import { noUselessTemplateString } from "./plugin/rules/no-useless-template-string.ts";
+import { oneLineIf } from "./plugin/rules/one-line-if.ts";
+import { spacedComment } from "./plugin/rules/spaced-comment.ts";
+
+const plugin: Plugin = {
+  meta: { name: "@arnaud-barre" },
+  rules: {
+    "context-display-name": contextDisplayName,
+    imports,
+    "isolated-functions": isolatedFunctions,
+    "jsx-data-lowercase": jsxDataLowercase,
+    "jsx-no-lonely-template-string": jsxNoLonelyTemplateString,
+    "jsx-no-useless-fragment": jsxNoUselessFragment,
+    "no-unused-property-signature": noUnusedPropertySignature,
+    "no-useless-template-string": noUselessTemplateString,
+    "one-line-if": oneLineIf,
+    "spaced-comment": spacedComment,
+  },
+};
+
+// oxlint-disable-next-line import/no-default-export
+export default plugin;

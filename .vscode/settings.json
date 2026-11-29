@@ -1,0 +1,7 @@
+{
+  "js/ts.preferences.useAliasesForRenames": false,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "terminal.integrated.env.osx": {
+    "PATH": "./node_modules/.bin:${env:PATH}"
+  }
+}

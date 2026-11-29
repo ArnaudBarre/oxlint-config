@@ -1,0 +1,28 @@
+{
+  "name": "@arnaud-barre/oxlint-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TS-React focused Oxlint configuration",
+  "license": "MIT",
+  "author": "Arnaud Barré (https://github.com/ArnaudBarre)",
+  "type": "module",
+  "scripts": {
+    "postinstall": "bun run build",
+    "build": "bun build.ts",
+    "test": "node plugin/tests/index.ts",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "check": "tsc && bun run test && bun oxfmt --check && bun run build && bun lint",
+    "release": "bun run check && cd dist && npm publish"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "^1.95.0",
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "oxlint": "^1.95.0"
+  }
+}
