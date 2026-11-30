@@ -313,6 +313,7 @@ export default defineConfig({
     "unicorn/no-invalid-remove-event-listener": "warn",
     "unicorn/no-lonely-if": "warn",
     "unicorn/no-negation-in-equality-check": "warn",
+    "unicorn/no-new-array": "warn",
     "unicorn/no-object-as-default-parameter": "warn",
     "unicorn/no-single-promise-in-promise-methods": "warn",
     "unicorn/no-thenable": "warn",
