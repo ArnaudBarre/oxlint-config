@@ -39,11 +39,10 @@ export const isolatedFunctions: CreateOnceRule = {
       for (const reference of context.sourceCode.getScope(node).through) {
         const { identifier, resolved } = reference;
         if (!resolved || resolved.scope.type === "global") continue;
-        const parentType = identifier.parent?.type;
         if (
-          parentType === "TSTypeReference"
-          || parentType === "TSTypeQuery"
-          || parentType === "TSQualifiedName"
+          identifier.parent.type === "TSTypeReference"
+          || identifier.parent.type === "TSTypeQuery"
+          || identifier.parent.type === "TSQualifiedName"
         ) {
           continue;
         }

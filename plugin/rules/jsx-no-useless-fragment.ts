@@ -104,7 +104,7 @@ export const jsxNoUselessFragment: CreateOnceRule = {
         if (
           node.openingElement.name.type === "JSXIdentifier"
           && node.openingElement.name.name === "Fragment"
-          && !node.openingElement.attributes.length
+          && node.openingElement.attributes.length === 0
         ) {
           checkNode(node);
         }

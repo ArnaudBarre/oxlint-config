@@ -4,12 +4,12 @@ TS-React focused [Oxlint](https://oxc.rs/docs/guide/usage/linter) configuration,
 
 The goal is to fill in the gap between a strict TS & Oxfmt without overlap.
 
-This package has no type-aware linting and should be used with [@arnaud-barre/tsl-config](https://npmx.dev/package/@arnaud-barre/tsl-config)
+Type-aware rules are included and run with [tsrs](https://github.com/oxc-project/tsrs) via `oxlint --type-check`.
 
 ## Install
 
 ```sh
-bun add --dev oxlint oxfmt @arnaud-barre/oxlint-config
+bun add --dev oxlint oxfmt tsrs @arnaud-barre/oxlint-config
 ```
 
 ```ts
@@ -19,10 +19,14 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   extends: [baseConfig],
-  options: { denyWarnings: true, reportUnusedDisableDirectives: "warn" },
-  ignorePatterns: ["**/dist", "**/*.js"],
+  options: {
+    typeAware: true,
+    denyWarnings: true,
+    reportUnusedDisableDirectives: "warn",
+  },
+  ignorePatterns: ["/dist/"],
   overrides: [
-    { files: ["**/*.config.*"], rules: { "import/no-default-export": "off" } },
+    { files: ["*.config.ts"], rules: { "import/no-default-export": "off" } },
   ],
 });
 ```
@@ -30,7 +34,7 @@ export default defineConfig({
 ```json
 // package.json
 "scripts": {
-  "lint": "oxlint"
+  "lint": "oxlint --type-check"
 }
 ```
 
@@ -52,6 +56,10 @@ Oxlint doesn't support every rule of the previous config, so some rules are impl
 - optional-chaining-null-comparison: Forbid `a?.b === null` & `a?.b !== null`, where the `undefined` case is easy to miss
 - spaced-comment: Require a space after `//` and `/*`
 - typed-empty-array: Require a type annotation on variables initialized with `[]`
+
+## Custom type-aware rules
+
+Oxlint JS plugins don't have access to type information yet ([oxc-project/oxc#29250](https://github.com/oxc-project/oxc/pull/29250), [oxc-project/tsrs#958](https://github.com/oxc-project/tsrs/pull/958)). Until then, custom type-aware rules run with [tsl](https://github.com/ArnaudBarre/tsl) and [@arnaud-barre/tsl-config](https://npmx.dev/package/@arnaud-barre/tsl-config), with `tsl --lint-only` (with typescript@6 installed) as the type check is already done by Oxlint.
 
 ## TS config (6.0)
 
@@ -185,7 +193,7 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   extends: [baseConfig],
-  ignorePatterns: ["**/dist", "**/*.js"],
+  ignorePatterns: ["/dist/"],
   jsPlugins: ["./lint/plugin.ts"],
   rules: { "local/no-while": "warn" },
 });

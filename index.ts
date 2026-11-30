@@ -70,7 +70,6 @@ const restrictedGlobals = [
 ];
 const useGlobal = "Use global instead";
 
-// oxlint-disable-next-line import/no-default-export
 export default defineConfig({
   jsPlugins: [fileURLToPath(new URL("./plugin.js", import.meta.url))],
   plugins: [
@@ -84,7 +83,6 @@ export default defineConfig({
   ],
   categories: { correctness: "off" },
   env: { browser: true, node: true, es2024: true },
-  ignorePatterns: ["**/dist", "**/*.js"],
   rules: {
     "for-direction": "warn",
     "no-async-promise-executor": "warn",
@@ -267,6 +265,77 @@ export default defineConfig({
               "Prefer ReactNode which allows to use anything valid as React children (as of TS 5.1)",
           },
         },
+      },
+    ],
+
+    // Type-aware rules, only run with `oxlint --type-aware`
+    "typescript/await-thenable": "warn",
+    "typescript/dot-notation": "warn",
+    "typescript/no-array-delete": "warn",
+    "typescript/no-base-to-string": "warn",
+    "typescript/no-confusing-void-expression": [
+      "warn",
+      { ignoreArrowShorthand: true },
+    ],
+    "typescript/no-floating-promises": "warn",
+    "typescript/no-for-in-array": "warn",
+    "typescript/no-implied-eval": "warn",
+    "typescript/no-meaningless-void-operator": "warn",
+    "typescript/no-misused-promises": [
+      "warn",
+      {
+        checksConditionals: false,
+        checksVoidReturn: { arguments: false, attributes: false },
+      },
+    ],
+    "typescript/no-misused-spread": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "typescript/no-unnecessary-boolean-literal-compare": "warn",
+    "typescript/no-unnecessary-condition": [
+      "warn",
+      {
+        allowConstantLoopConditions: "only-allowed-literals",
+        checkTypePredicates: true,
+      },
+    ],
+    "typescript/no-unnecessary-template-expression": "warn",
+    "typescript/no-unnecessary-type-arguments": "warn",
+    "typescript/no-unnecessary-type-assertion": "warn",
+    "typescript/no-unnecessary-type-conversion": "warn",
+    "typescript/no-unsafe-unary-minus": "warn",
+    "typescript/no-useless-default-assignment": "warn",
+    "typescript/non-nullable-type-assertion-style": "warn",
+    "typescript/only-throw-error": "warn",
+    "typescript/prefer-find": "warn",
+    "typescript/prefer-includes": "warn",
+    "typescript/prefer-nullish-coalescing": [
+      "warn",
+      { ignoreIfStatements: true },
+    ],
+    "typescript/prefer-reduce-type-parameter": "warn",
+    "typescript/prefer-return-this-type": "warn",
+    "typescript/prefer-string-starts-ends-with": "warn",
+    "typescript/restrict-plus-operands": "warn",
+    "typescript/restrict-template-expressions": "warn",
+    "typescript/return-await": ["warn", "always"],
+    "typescript/strict-boolean-expressions": [
+      "warn",
+      {
+        allowAny: false,
+        allowNullableBoolean: true,
+        allowNullableEnum: true,
+        allowNullableNumber: true,
+        allowNullableObject: true,
+        allowNullableString: true,
+        allowNumber: false,
+        allowString: false,
+      },
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "warn",
+      {
+        allowDefaultCaseForExhaustiveSwitch: false,
+        considerDefaultExhaustiveForUnions: true,
       },
     ],
 

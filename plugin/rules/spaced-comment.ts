@@ -19,6 +19,7 @@ export const spacedComment: CreateOnceRule = {
         const value = comment.value;
         if (value === "" || value === "/" || value === "*") continue;
         if (validStartRE.test(value)) continue;
+        // oxlint-disable-next-line typescript/prefer-string-starts-ends-with
         const marker = value[0] === "/" || value[0] === "*" ? value[0] : "";
         const start = (comment.type === "Block" ? "/*" : "//") + marker;
         context.report({
