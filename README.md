@@ -38,6 +38,7 @@ export default defineConfig({
 
 Oxlint doesn't support every rule of the previous config, so some rules are implemented in a local JS plugin, without any dependency.
 
+- array-no-empty-variadic: Catch `push()`, `unshift()` & `concat()` calls without arguments
 - arrow-body-style: Same as the `as-needed` option of [arrow-body-style](https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style), but the warning only spans `=> {` instead of the whole body ([oxc-project/oxc#30524](https://github.com/oxc-project/oxc/issues/30524))
 - context-display-name: Enforce displayName for React contexts, with the same name as the variable
 - imports: Relative imports should resolve to actual files on disk and not contain useless path segments
@@ -48,7 +49,9 @@ Oxlint doesn't support every rule of the previous config, so some rules are impl
 - no-unused-property-signature: Check for unused option in functions using object parameters types
 - no-useless-template-string: Enforce `` `Hello` `` -> `"Hello"`
 - one-line-if: Enforce `if (condition) ...` on one line when possible
+- optional-chaining-null-comparison: Forbid `a?.b === null` & `a?.b !== null`, where the `undefined` case is easy to miss
 - spaced-comment: Require a space after `//` and `/*`
+- typed-empty-array: Require a type annotation on variables initialized with `[]`
 
 ## TS config (6.0)
 

@@ -1,4 +1,4 @@
-import type { CreateOnceRule, ESTree } from "@oxlint/plugins";
+import type { CreateOnceRule, ESTree, Fix } from "@oxlint/plugins";
 import type { Cases } from "../tests/types.ts";
 
 // Port of ESLint arrow-body-style with the default "as-needed" option.
@@ -49,7 +49,7 @@ export const arrowBodyStyle: CreateOnceRule = {
             ? sourceCode.getTokenBefore(lastToken)!
             : lastToken;
 
-          const fixes = [];
+          const fixes: Fix[] = [];
           if (
             sourceCode.commentsExistBetween(openingBrace, firstValueToken)
             || sourceCode.commentsExistBetween(lastValueToken, closingBrace)

@@ -367,6 +367,7 @@ export default defineConfig({
 
     "promise/no-multiple-resolved": "warn",
 
+    "@arnaud-barre/array-no-empty-variadic": "warn",
     "@arnaud-barre/arrow-body-style": "warn",
     "@arnaud-barre/context-display-name": "warn",
     "@arnaud-barre/imports": "error",
@@ -377,6 +378,8 @@ export default defineConfig({
     "@arnaud-barre/no-unused-property-signature": "warn",
     "@arnaud-barre/no-useless-template-string": "warn",
     "@arnaud-barre/one-line-if": "warn",
+    "@arnaud-barre/optional-chaining-null-comparison": "warn",
     "@arnaud-barre/spaced-comment": "warn",
+    "@arnaud-barre/typed-empty-array": "warn",
   },
 });
