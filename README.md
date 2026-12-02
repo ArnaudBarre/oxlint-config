@@ -49,7 +49,7 @@ Oxlint doesn't support every rule of the previous config, so some rules are impl
 - isolated-functions: Functions annotated with `/** @isolated */` (ex: Puppeteer `evaluate` callbacks) can't reference variables from outer scopes. Simplified version of [unicorn/isolated-functions](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/isolated-functions.md)
 - jsx-data-lowercase: Enforce lowercase data attributes, also for components
 - jsx-no-lonely-template-string: Enforce ``{`Hello ${name}`}`` -> `Hello {name}` in JSX
-- jsx-no-useless-fragment: Catch useless fragments, including `<>{list.map(...)}</>`
+- jsx-no-useless-fragment: Catch useless fragments, including `<>{list.map(...)}</>` and fragments that are direct children of components. [Feature request on oxlint](https://github.com/oxc-project/oxc/issues/30518)
 - no-unused-property-signature: Check for unused option in functions using object parameters types
 - no-useless-template-string: Enforce `` `Hello` `` -> `"Hello"`
 - one-line-if: Enforce `if (condition) ...` on one line when possible

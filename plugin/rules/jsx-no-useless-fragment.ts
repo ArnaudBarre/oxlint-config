@@ -41,10 +41,11 @@ export const jsxNoUselessFragment: CreateOnceRule = {
         return;
       }
 
+      // Children of a JSX element are already a list. Unlike eslint-plugin-react, also report for components:
+      // this only matters for components inspecting children (Children API, cloneElement), which is rare
       if (
         node.parent.type === "JSXElement"
-        && node.parent.openingElement.name.type === "JSXIdentifier"
-        && domElementRE.test(node.parent.openingElement.name.name)
+        || node.parent.type === "JSXFragment"
       ) {
         context.report({
           messageId: "error",
@@ -116,7 +117,6 @@ export const jsxNoUselessFragment: CreateOnceRule = {
 
 const isOnlyWhitespace = (text: string) => text.trim().length === 0;
 
-const domElementRE = /^[a-z]+$/u;
 const leadingSpacesRE = /^\s*/u;
 const trailingSpacesRE = /\s*$/u;
 const trimLikeReact = (text: string) => {
@@ -153,12 +153,38 @@ export const cases: Cases = {
       name: "Text child outside of JSXElement",
       code: "<Foo content={<>bar</>} />",
     },
+    {
+      name: "Multiple children in an expression inside a component",
+      code: "<Foo>{bool && <><Bar /><Baz /></>}</Foo>",
+    },
   ],
   invalid: [
     {
       name: "Dom's child",
       code: "<p>moo<>foo</></p>",
       suggestionOutput: "<p>moofoo</p>",
+    },
+    {
+      name: "Component's child",
+      code: `
+<Foo>
+  <Bar />
+  <>
+    <div />
+    <div />
+  </>
+</Foo>`,
+      suggestionOutput: `
+<Foo>
+  <Bar />
+  <div />
+    <div />
+</Foo>`,
+    },
+    {
+      name: "Fragment's child",
+      code: "<><Foo /><><Bar /><Baz /></></>",
+      suggestionOutput: "<><Foo /><Bar /><Baz /></>",
     },
     {
       name: "JSX child",
