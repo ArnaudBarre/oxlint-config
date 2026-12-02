@@ -10,6 +10,65 @@ export const jsxNoUselessFragment: CreateOnceRule = {
     schema: [],
   },
   createOnce: (context) => {
+    const report = (
+      node: ESTree.JSXFragment | ESTree.JSXElement,
+      nonPaddingChildren: ESTree.JSXChild[],
+    ) => {
+      const outsideJSX =
+        node.parent.type !== "JSXElement" && node.parent.type !== "JSXFragment";
+      context.report({
+        messageId: "error",
+        node:
+          node.type === "JSXFragment"
+            ? node.openingFragment
+            : node.openingElement,
+        suggest:
+          outsideJSX && node.children.length === 0
+            ? null
+            : [
+                {
+                  messageId: "suggestion" as const,
+                  fix: (fixer: Fixer) => {
+                    const opener =
+                      node.type === "JSXFragment"
+                        ? node.openingFragment
+                        : node.openingElement;
+                    const closer =
+                      node.type === "JSXFragment"
+                        ? node.closingFragment
+                        : node.closingElement;
+
+                    if (!closer) return fixer.remove(node);
+
+                    const child = nonPaddingChildren.at(0);
+                    if (
+                      outsideJSX
+                      && (child?.type === "JSXExpressionContainer"
+                        || child?.type === "JSXSpreadChild")
+                    ) {
+                      return [
+                        fixer.removeRange([
+                          opener.range[0],
+                          child.expression.range[0],
+                        ]),
+                        fixer.removeRange([
+                          child.expression.range[1],
+                          closer.range[1],
+                        ]),
+                      ];
+                    }
+
+                    const childrenText = context.sourceCode
+                      .getText()
+                      .slice(opener.range[1], closer.range[0]);
+
+                    return fixer.replaceText(node, trimLikeReact(childrenText));
+                  },
+                },
+              ],
+      });
+    };
+
     const checkNode = (node: ESTree.JSXFragment | ESTree.JSXElement) => {
       const nonPaddingChildren = node.children.filter(
         (child) =>
@@ -33,11 +92,7 @@ export const jsxNoUselessFragment: CreateOnceRule = {
           )
         )
       ) {
-        context.report({
-          messageId: "error",
-          node,
-          suggest: getFix(node, nonPaddingChildren),
-        });
+        report(node, nonPaddingChildren);
         return;
       }
 
@@ -47,57 +102,8 @@ export const jsxNoUselessFragment: CreateOnceRule = {
         node.parent.type === "JSXElement"
         || node.parent.type === "JSXFragment"
       ) {
-        context.report({
-          messageId: "error",
-          node,
-          suggest: getFix(node, nonPaddingChildren),
-        });
+        report(node, nonPaddingChildren);
       }
-    };
-
-    const getFix = (
-      node: ESTree.JSXFragment | ESTree.JSXElement,
-      nonPaddingChildren: ESTree.JSXChild[],
-    ) => {
-      const outsideJSX =
-        node.parent.type !== "JSXElement" && node.parent.type !== "JSXFragment";
-      if (outsideJSX && node.children.length === 0) {
-        // const a = <></>
-        return null;
-      }
-
-      const fix = (fixer: Fixer) => {
-        const opener =
-          node.type === "JSXFragment"
-            ? node.openingFragment
-            : node.openingElement;
-        const closer =
-          node.type === "JSXFragment"
-            ? node.closingFragment
-            : node.closingElement;
-
-        if (!closer) return fixer.remove(node);
-
-        const child = nonPaddingChildren.at(0);
-        if (
-          outsideJSX
-          && (child?.type === "JSXExpressionContainer"
-            || child?.type === "JSXSpreadChild")
-        ) {
-          return [
-            fixer.removeRange([opener.range[0], child.expression.range[0]]),
-            fixer.removeRange([child.expression.range[1], closer.range[1]]),
-          ];
-        }
-
-        const childrenText = context.sourceCode
-          .getText()
-          .slice(opener.range[1], closer.range[0]);
-
-        return fixer.replaceText(node, trimLikeReact(childrenText));
-      };
-
-      return [{ messageId: "suggestion" as const, fix }];
     };
 
     return {
@@ -189,6 +195,13 @@ export const cases: Cases = {
     {
       name: "JSX child",
       code: "<><div /></>",
+      errorLoc: { line: 1, column: 1, endLine: 1, endColumn: 3 },
+      suggestionOutput: "<div />",
+    },
+    {
+      name: "Fragment element",
+      code: "<Fragment>\n  <div />\n</Fragment>",
+      errorLoc: { line: 1, column: 1, endLine: 1, endColumn: 11 },
       suggestionOutput: "<div />",
     },
     {
